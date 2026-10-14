@@ -10,6 +10,7 @@ public class Mastermind1 {
 		Scanner sc = new Scanner(System.in);
 		int lengte = 0;
 
+		//input voor hoelang de code mag zijn
 		while (lengte <= 0) {
 			System.out.print("Hoe lang mag de code zijn");
 			System.out.println(", kies een nummer groter dan 0");
@@ -81,7 +82,7 @@ public class Mastermind1 {
 			}
 		}
 		// win-verlies condities
-		if (win == 4) {
+		if (win == invoer.length) {
 			System.out.println("Je hebt Gewonnen");
 		} else
 			System.out.println("Je hebt Verloren");
