@@ -29,7 +29,6 @@ public class Mastermind1 {
 		String[] codeVak = new String[invoer.length];
 
 		// tellers
-		int rij = 0;
 		int ronde = 0;
 		int win = 0;
 		int check = 0;
@@ -41,7 +40,7 @@ public class Mastermind1 {
 		}
 
 		// start controle
-		for (rij = 0; rij <= 9; rij++) {
+		for (int rij = 0; rij <= 9; rij++) {
 			win = 0;
 			System.out.print("rij ");
 			System.out.println(rij + 1);
@@ -64,7 +63,7 @@ public class Mastermind1 {
 				if (invoer[ronde].equalsIgnoreCase(codeVak[ronde])) {
 					System.out.println(kleurenControle[1]);
 					win = win + 1;
-					if (win == 4) {
+					if (win == invoer.length) {
 						rij = 10;
 					}
 				} else {
