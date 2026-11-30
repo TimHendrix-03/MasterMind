@@ -3,12 +3,16 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class MethodesMastermind {
+
 	String[] kleurenInvoer = { "Blauw", "Rood", "Geel", "Groen", "Paars", "Oranje" };
 	int lengte = 0;
 	int win = 0;
 	String[] invoer = new String[lengte];
 	
-	public String[] GenereerCode(int x) {
+	
+	
+	
+	public String[] genereerCode(int x) {
 		
 		String[] codeVak = new String[x];
 		Random rand = new Random();
@@ -16,10 +20,11 @@ public class MethodesMastermind {
 			codeVak[i] = kleurenInvoer[rand.nextInt(6)];
 		}
 		return codeVak;
-
 	}
 	
-	public int CheckLengte(int lengte) {
+	
+	
+	public int checkLengte(int lengte) {
 		Scanner sc = new Scanner(System.in);
 		while (lengte <= 0) {
 			System.out.print("Hoe lang mag de code zijn");
@@ -33,10 +38,11 @@ public class MethodesMastermind {
 		}
 		sc.close();
 		return lengte;
-		
 	}
 	
-	public void CheckInvoer() {
+	
+	
+	public void checkInvoer() {
 		int onbekendeInvoer=0;
 		Scanner sc = new Scanner(System.in);
 		while (onbekendeInvoer < kleurenInvoer.length) {
@@ -55,11 +61,11 @@ public class MethodesMastermind {
 		sc.close();
 	}
 	
-	public void ControleerIinvoer() {
+	public void controleerInvoer() {
 		
 	}
 	
-	public void CheckWin(int win) {
+	public void checkWin(int win) {
 		if (win == 4) {
 			System.out.println("Je hebt Gewonnen");
 		} else
