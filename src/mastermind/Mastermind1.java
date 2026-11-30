@@ -25,8 +25,8 @@ public class Mastermind1 {
 		// arrays
 		String[] kleurenControle = { "Wit", "Zwart", "Leeg" };
 		String[] kleurenInvoer = { "Blauw", "Rood", "Geel", "Groen", "Paars", "Oranje" };
-		String[] invoer = new String[lengte];
-		String[] codeVak = new String[invoer.length];
+		String invoer = "null";
+		String[] codeVak = new String[lengte];
 
 		// tellers
 		int ronde = 0;
@@ -35,7 +35,7 @@ public class Mastermind1 {
 
 		// start spel
 		Random rand = new Random();
-		for (int i = 0; i < invoer.length; i++) {
+		for (int i = 0; i < lengte; i++) {
 			codeVak[i] = kleurenInvoer[rand.nextInt(kleurenInvoer.length)];
 		}
 
@@ -44,13 +44,13 @@ public class Mastermind1 {
 			win = 0;
 			System.out.print("rij ");
 			System.out.println(rij + 1);
-			for (ronde = 0; ronde < invoer.length; ronde++) {
+			for (ronde = 0; ronde < lengte; ronde++) {
 				int onbekendeInvoer = 0;
 				while (onbekendeInvoer < kleurenInvoer.length) {
 					System.out.println("Kies een kleur");
-					invoer[ronde] = sc.next();
+					invoer = sc.next();
 					for (int j = 0; j < kleurenInvoer.length; j++) {
-						if (invoer[ronde].equalsIgnoreCase(kleurenInvoer[j])) {
+						if (invoer.equalsIgnoreCase(kleurenInvoer[j])) {
 							onbekendeInvoer = 6;
 							j = 6;
 						}
@@ -60,19 +60,19 @@ public class Mastermind1 {
 					}
 				}
 
-				if (invoer[ronde].equalsIgnoreCase(codeVak[ronde])) {
+				if (invoer.equalsIgnoreCase(codeVak[ronde])) {
 					System.out.println(kleurenControle[1]);
 					win = win + 1;
-					if (win == invoer.length) {
+					if (win == lengte) {
 						rij = 10;
 					}
 				} else {
-					for (check = 0; check < invoer.length; check++) {
-						if (invoer[ronde].equalsIgnoreCase(codeVak[check])) {
+					for (check = 0; check < lengte; check++) {
+						if (invoer.equalsIgnoreCase(codeVak[check])) {
 							System.out.println(kleurenControle[0]);
 							check = 4;
 						} else {
-							if (check == invoer.length - 1) {
+							if (check == lengte - 1) {
 								System.out.println(kleurenControle[2]);
 							}
 						}
@@ -81,7 +81,7 @@ public class Mastermind1 {
 			}
 		}
 		// win-verlies condities
-		if (win == invoer.length) {
+		if (win == lengte) {
 			System.out.println("Je hebt Gewonnen");
 		} else
 			System.out.println("Je hebt Verloren");
