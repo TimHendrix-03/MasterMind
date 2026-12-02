@@ -13,11 +13,10 @@ public class MethodesMastermind {
 	String[] kleurenControle = { "Wit", "Zwart", "Leeg" };
 	String[] kleurenInvoer = { "Blauw", "Rood", "Geel", "Groen", "Paars", "Oranje" };
 	String invoer;
-	String[] codeVak = new String[lengte];
+	String[] codeVak = {"Rood", "Geel", "Groen", "Blauw"};
 	
 	private Scanner sc = new Scanner(System.in);
 
-	// tellers
 
 	public String[] genereerCode(int x) {
 
@@ -60,13 +59,10 @@ public class MethodesMastermind {
 		}
 	}
 
-	public void controleerInvoer() {
-		if (invoer.equalsIgnoreCase(codeVak[ronde])) {
+	public void controleerInvoer(int x) {
+		if (invoer.equalsIgnoreCase(codeVak[x])) {
 			System.out.println(kleurenControle[1]);
 			win = win + 1;
-			if (win == lengte) {
-				rij = 10;
-			}
 		} else {
 			for (check = 0; check < lengte; check++) {
 				if (invoer.equalsIgnoreCase(codeVak[check])) {
@@ -75,16 +71,23 @@ public class MethodesMastermind {
 				} else {
 					if (check == lengte - 1) {
 						System.out.println(kleurenControle[2]);
+						MethodesMastermind chk = new MethodesMastermind();
+						chk.checkWin();
 					}
 				}
 			}
 		}
 	}
 
-	public void checkWin(int win) {
-		if (win == 4) {
-			System.out.println("Je hebt Gewonnen");
-		} else
+	public boolean checkWin() {
+		if (win != 4 && rij ==10) {
 			System.out.println("Je hebt Verloren");
+		} else if(win == 4) {
+			System.out.println("Je hebt Gewonnen");
+			return true;
+		}
+		return false;
+		
+			
 	}
 }

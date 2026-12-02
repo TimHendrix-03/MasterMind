@@ -11,8 +11,7 @@ public class MastermindTest {
 		
 		// tellers
 		int ronde = 0;
-		int win = 0;
-		int lengte = chk.checkLengte(); //important
+		int lengte = chk.checkLengte(); //belangrijk
 		
 		//arrays
 
@@ -23,12 +22,15 @@ public class MastermindTest {
 		MethodesMastermind gen = new MethodesMastermind();
 		codeVak = gen.genereerCode(lengte);
 		for (int rij = 0; rij <= 9; rij++) {
-			win = 0;
+			int win = 0;
 			System.out.print("rij ");
 			System.out.println(rij + 1);
 			for (ronde = 0; ronde < invoer.length; ronde++) {
 				chk.checkInvoer();
-				
+				chk.controleerInvoer(ronde);
+				if(chk.checkWin()==true) {
+					rij=10;
+				}
 			}
 		}
 		

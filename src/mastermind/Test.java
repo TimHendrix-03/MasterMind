@@ -25,8 +25,8 @@ public class Test {
 //		check.checkWin(win);
 		
 		MethodesMastermind check = new MethodesMastermind();
-		check.checkInvoer();	
-		
+//		check.checkInvoer();	
+		check.controleerInvoer(1);
 		
 	}
 
