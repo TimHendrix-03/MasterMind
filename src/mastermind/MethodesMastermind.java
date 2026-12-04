@@ -21,7 +21,6 @@ public class MethodesMastermind {
 		Random rand = new Random();
 		for (int i = 0; i < lengte; i++) {
 			codeVak[i] = kleurenInvoer[rand.nextInt(6)];
-			System.out.println(codeVak[i]);
 		}
 	}
 
@@ -68,7 +67,7 @@ public class MethodesMastermind {
 		System.out.println();
 
 		MethodesMastermind chk = new MethodesMastermind();
-		if (chk.checkWin(win) == true) {
+		if (chk.checkWin(win,lengte) == true) {
 			return win;
 		} else {
 			win=0;
@@ -98,10 +97,10 @@ public class MethodesMastermind {
 
 	}
 
-	public boolean checkWin(int x) {
-		if (x != 4 && rij == 10) {
+	public boolean checkWin(int x, int y) {
+		if (x != y && rij == 10) {
 			System.out.println("Je hebt Verloren");
-		} else if (x == 4) {
+		} else if (x == y) {
 
 			return true;
 		}
