@@ -27,12 +27,18 @@ public class MethodesMastermind {
 	public int checkLengte() {
 		while (lengte <= 0) {
 			System.out.print("Hoe lang mag de code zijn");
-			System.out.println(", kies een nummer groter dan 0");
+			System.out.println(", kies een heel getal tussen 1 & 10");
 			try {
 				lengte = sc.nextInt();
+
 			} catch (Exception ex) {
 				sc.nextLine();
+				System.out.println("invoer onbekend, probeer opnieuw");
 				lengte = 0;
+			}
+			if(lengte > 10) {
+				System.out.println("invoer onbekend, probeer opnieuw");
+				lengte =0 ;
 			}
 		}
 		return lengte;
