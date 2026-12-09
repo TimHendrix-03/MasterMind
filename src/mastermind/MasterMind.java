@@ -21,7 +21,10 @@ public class MasterMind {
 				rij = 10;
 				System.out.println("Je hebt Gewonnen");
 			}
-
+			else if(rij ==9){
+				System.out.println("Je hebt Verloren");
+			}
+			
 		}
 
 		sc.close();

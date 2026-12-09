@@ -104,10 +104,7 @@ public class MethodesMastermind {
 	}
 
 	public boolean checkWin(int x, int y) {
-		if (x != y && rij == 10) {
-			System.out.println("Je hebt Verloren");
-		} else if (x == y) {
-
+		if (x == y) {
 			return true;
 		}
 		return false;
