@@ -47,8 +47,7 @@ public class MethodesMastermind {
 	public int controleerInvoer(int x) {
 		String[] invoer = new String[x];
 		for (int y = 0; y < lengte; y++) {
-			MethodesMastermind chk = new MethodesMastermind();
-			invoer[y] = chk.checkInvoer(x, y);
+			invoer[y] = checkInvoer(x, y);
 			if (invoer[y].equalsIgnoreCase(codeVak[y])) {
 				invoer[y] = kleurenControle[1];
 				win = win + 1;
