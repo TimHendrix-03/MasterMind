@@ -16,6 +16,16 @@ public class MethodesMastermind {
 
 	private Scanner sc = new Scanner(System.in);
 
+	public void startBericht() {
+		System.out.println("welkom bij Mastermind \nhet codebrekerspel");
+		System.out.println();
+		System.out.println("de kleuren die gebruikt mogen worden zijn:");
+		for(String kleur : kleurenInvoer) {
+			System.out.println(kleur);
+		}
+		System.out.println();
+	}
+	
 	public void genereerCode(int x) {
 		codeVak = new String[x];
 		Random rand = new Random();
@@ -36,7 +46,7 @@ public class MethodesMastermind {
 				System.out.println("invoer onbekend, probeer opnieuw");
 				lengte = 0;
 			}
-			if(lengte > 10) {
+			if(lengte > 10 || lengte < 0) {
 				System.out.println("invoer onbekend, probeer opnieuw");
 				lengte =0 ;
 			}

@@ -8,9 +8,10 @@ public class MasterMind {
 		// TODO Auto-generated method stub
 		MethodesMastermind chk = new MethodesMastermind();
 		Scanner sc = new Scanner(System.in);
-
+		chk.startBericht();
 		int lengte = chk.checkLengte();
 
+		
 		chk.genereerCode(lengte);
 		for (int rij = 0; rij <= 9; rij++) {
 			System.out.print("rij ");
